@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verónica Araujo · Senior Software Engineer</title>
+  <meta name="description" content="Verónica Araujo, Senior Software Engineer. Página personal de presentación.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%237c3aed'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>VA</text></svg>">
+  <style>
+    :root {
+      --bg: #0f0a1f;
+      --text: #f5f3ff;
+      --muted: #c4b5fd;
+      --pink: #ec4899;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding: 2rem 1.25rem;
+    }
+    /* Manchas de color animadas al fondo */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .55;
+      z-index: 0;
+      animation: float 18s ease-in-out infinite alternate;
+    }
+    .b1 { width: 420px; height: 420px; background: var(--pink);   top: -120px; left: -100px; }
+    .b2 { width: 380px; height: 380px; background: var(--violet); bottom: -120px; right: -80px; animation-delay: -6s; }
+    .b3 { width: 300px; height: 300px; background: var(--cyan);   top: 40%; left: 55%; animation-delay: -12s; opacity: .35; }
+    @keyframes float {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(60px, 40px) scale(1.1); }
+      100% { transform: translate(-40px, 70px) scale(.95); }
+    }
+    @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(560px, 100%);
+      padding: 3rem 2.5rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+      text-align: center;
+    }
+    .avatar {
+      width: 112px; height: 112px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 180deg, var(--pink), var(--amber), var(--cyan), var(--violet), var(--pink));
+    }
+    .avatar img, .avatar span {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--bg);
+      object-fit: cover;
+      font-size: 2.4rem; font-weight: 800;
+    }
+    .hello {
+      font-size: .95rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 2.9rem);
+      line-height: 1.1;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--pink), var(--amber) 45%, var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .role {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .45rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: .95rem;
+      background: rgba(139, 92, 246, .25);
+      border: 1px solid rgba(139, 92, 246, .6);
+    }
+    .bio {
+      margin: 1.5rem auto 2rem;
+      max-width: 40ch;
+      color: #ddd6fe;
+      line-height: 1.6;
+    }
+    .actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .55rem;
+      padding: .85rem 1.4rem;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover, .btn:focus-visible { transform: translateY(-3px); }
+    .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      box-shadow: 0 10px 30px rgba(236, 72, 153, .35);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(236, 72, 153, .5); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .2);
+    }
+    .btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .email {
+      margin-top: 1.25rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 2.25rem;
+      font-size: .8rem;
+      color: rgba(221, 214, 254, .6);
+    }
+    @media (max-width: 480px) { .card { padding: 2.25rem 1.5rem; } }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="card">
+    <div class="avatar">
+      <img src="https://github.com/verokag89.png" alt="Foto de Verónica Araujo"
+           onerror="this.outerHTML='<span>VA</span>'">
+    </div>
+
+    <p class="hello">Hola, soy</p>
+    <h1>Verónica Araujo</h1>
+    <span class="role">Senior Software Engineer</span>
+
+    <p class="bio">
+      Diseño y construyo software confiable y escalable.
+      Me apasiona resolver problemas complejos y crear productos que la gente disfrute usar.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:verokag89@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"/></svg>
+        Escríbeme
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/verokag89">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+
+    <p class="email">verokag89@gmail.com</p>
+
+    <footer>© <span id="year"></span> Verónica Araujo</footer>
+  </main>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
